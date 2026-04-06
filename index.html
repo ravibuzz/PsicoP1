@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado ENAMED - Psicologia Médica e Desenvolvimento</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .animate-fade-in { animation: fadeIn 0.4s ease-in-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn { transition: all 0.2s ease; }
+        .option-btn:disabled { cursor: default; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-20">
+
+    <!-- Header -->
+    <header class="bg-blue-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between">
+            <div class="flex items-center gap-3 mb-3 sm:mb-0">
+                <i class="fas fa-stethoscope text-3xl text-blue-300"></i>
+                <div>
+                    <h1 class="text-xl font-bold leading-tight">Simulado ENAMED</h1>
+                    <p class="text-sm text-blue-200">Psicologia Médica e Desenvolvimento</p>
+                </div>
+            </div>
+            <div class="w-full sm:w-1/3 bg-blue-800 rounded-full h-5 relative overflow-hidden shadow-inner">
+                <div id="progress-bar" class="bg-blue-400 h-full w-0 transition-all duration-500 rounded-full"></div>
+                <div id="progress-text" class="absolute inset-0 flex items-center justify-center text-xs font-bold text-white">
+                    0 / 30 respondidas
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8" id="quiz-container">
+        <!-- As questões serão injetadas aqui via JavaScript -->
+    </main>
+
+    <!-- Final Score Section -->
+    <div id="final-score" class="max-w-4xl mx-auto px-4 mb-16 hidden animate-fade-in">
+        <div class="bg-white rounded-2xl shadow-xl p-8 text-center border-t-8 border-blue-600">
+            <i class="fas fa-award text-6xl text-yellow-400 mb-4"></i>
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Simulado Concluído!</h2>
+            <p id="score-text" class="text-xl text-slate-600 mb-6"></p>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full transition shadow-md">
+                Revisar Questões
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        const questoes = [
+            // TEMA 1
+            {
+                tema: "TEMA 1: Teorias da Aprendizagem e do Desenvolvimento Cognitivo",
+                num: 1,
+                enunciado: "Menino de 4 anos de idade é levado pela mãe à Unidade Básica de Saúde (UBS) para consulta de puericultura. A mãe relata que a criança apresenta crises de choro intenso, gritos e se joga no chão sempre que ouve um \"não\", especialmente em supermercados e lojas. A mãe refere que, para evitar constrangimento público, frequentemente cede e compra o doce ou brinquedo que a criança deseja, o que faz o choro cessar imediatamente. Exame físico: PA 90 x 60 mmHg, FC 100 bpm, FR 22 irpm, Tax 36,6 °C, SpO2 99% em ar ambiente. Desenvolvimento neuropsicomotor adequado para a idade. Restante do exame físico sem alterações.",
+                pergunta: "A partir da teoria comportamental de B. F. Skinner, o mecanismo que explica a manutenção e o aumento da frequência do comportamento de birra da criança é denominado",
+                alternativas: { A: "reforço positivo.", B: "reforço negativo.", C: "punição positiva.", D: "condicionamento respondente." },
+                gabarito: "A",
+                justCorreta: "O reforço positivo ocorre quando a adição de um estímulo recompensador (neste caso, o doce ou o brinquedo) logo após um comportamento (a birra) aumenta a probabilidade de que esse comportamento se repita no futuro. A criança aprende que a birra é uma estratégia eficaz para obter o que deseja (condicionamento operante).",
+                justDistratoras: "(A) [A alternativa está correta].\n(B) Reforço negativo consiste na retirada de um estímulo aversivo para aumentar a frequência de um comportamento (ex: tomar analgésico para tirar a dor). No caso da mãe, ela sofre o reforço negativo (o choro aversivo para quando ela dá o doce, o que reforça o comportamento de ceder da mãe, mas não o da criança).\n(C) Punição positiva envolve a inserção de um estímulo aversivo após o comportamento indesejado para diminuir sua frequência (ex: uma bronca).\n(D) O condicionamento respondente ou clássico (Pavlov) baseia-se em respostas reflexas ou automáticas a estímulos pareados, não em comportamentos voluntários modulados por consequências."
+            },
+            {
+                tema: "TEMA 1: Teorias da Aprendizagem e do Desenvolvimento Cognitivo",
+                num: 2,
+                enunciado: "Mulher de 45 anos de idade comparece à Unidade de Pronto Atendimento (UPA) com queixa de cefaleia hemicraniana pulsátil intensa, associada a fotofobia e náuseas, com 12 horas de evolução. Relata que sofre de enxaqueca crônica e que, ao menor sinal de dor, faz uso imediato de analgésicos e triptanos, pois sabe que a medicação \"corta o sofrimento rapidamente\". Exame físico: PA 130 x 85 mmHg, FC 88 bpm, FR 18 irpm, Tax 36,8 °C, SpO2 98% em ar ambiente; fáscies de dor, exame neurológico sem déficits focais.",
+                pergunta: "Sob a ótica do behaviorismo radical, o comportamento da paciente de ingerir a medicação precocemente é mantido por",
+                alternativas: { A: "extinção do comportamento.", B: "reforçamento negativo.", C: "punição negativa.", D: "contracontrole adaptativo." },
+                gabarito: "B",
+                justCorreta: "O reforço negativo ocorre quando a remoção de um estímulo aversivo (a dor da enxaqueca) fortalece e aumenta a frequência de um comportamento (tomar o remédio). A paciente aprende que o comportamento alivia o sofrimento.",
+                justDistratoras: "(A) A extinção ocorre quando o reforço que mantinha o comportamento deixa de existir, fazendo o comportamento desaparecer.\n(B) [A alternativa está correta].\n(C) Punição negativa é a retirada de um estímulo agradável para diminuir a frequência de um comportamento indesejado.\n(D) Contracontrole é uma reação do indivíduo para escapar ou resistir a um agente controlador que utiliza punição, gerando comportamentos de oposição, o que não se aplica ao caso."
+            },
+            {
+                tema: "TEMA 1: Teorias da Aprendizagem e do Desenvolvimento Cognitivo",
+                num: 3,
+                enunciado: "Homem de 58 anos de idade, em acompanhamento no ambulatório de oncologia, relata que passou a apresentar náuseas intensas e sudorese apenas ao entrar no estacionamento do hospital, antes mesmo de receber a infusão do quimioterápico. Exame físico: PA 140 x 90 mmHg, FC 92 bpm, FR 20 irpm, Tax 36,5 °C, SpO2 97% em ar ambiente; mucosas coradas, afebril, anictérico.",
+                pergunta: "O processo de aprendizagem que fundamenta o quadro clínico apresentado baseia-se no",
+                alternativas: { A: "condicionamento operante, modulado pelas consequências aversivas do tratamento.", B: "condicionamento respondente, em que um estímulo neutro evoca uma resposta condicionada.", C: "mecanismo de equilibração, caracterizado pela acomodação de novos esquemas mentais.", D: "processo de sublimação, em que impulsos destrutivos são convertidos em sintomas físicos." },
+                gabarito: "B",
+                justCorreta: "O caso ilustra o condicionamento clássico ou respondente de Pavlov. O quimioterápico (estímulo incondicionado) causa náusea (resposta incondicionada). Com as repetições, o ambiente do hospital (estímulo inicialmente neutro) é associado à quimioterapia e torna-se um estímulo condicionado, passando a provocar náusea antecipatória (resposta condicionada) de forma reflexa.",
+                justDistratoras: "(A) O condicionamento operante de Skinner depende da associação entre uma ação voluntária e sua consequência (reforço ou punição), o que não se aplica a respostas fisiológicas reflexas como a náusea antecipatória.\n(B) [A alternativa está correta].\n(C) A equilibração (assimilação e acomodação) é um conceito do construtivismo de Piaget referente ao desenvolvimento da inteligência, não a reflexos condicionados.\n(D) Sublimação é um mecanismo de defesa psicanalítico (Freud), não relacionado ao aprendizado reflexo de náuseas."
+            },
+            {
+                tema: "TEMA 1: Teorias da Aprendizagem e do Desenvolvimento Cognitivo",
+                num: 4,
+                enunciado: "Lactente de 9 meses de idade é levado à Unidade Básica de Saúde (UBS) para consulta de rotina. A mãe queixa-se de que o filho chora muito quando ela sai de seu campo de visão, mesmo que por instantes. Durante o exame físico, o médico esconde o estetoscópio sob uma fralda de pano; o lactente prontamente puxa a fralda para encontrar o objeto. Exame físico: peso, estatura e perímetro cefálico no escore Z = 0; PA não aferida, FC 110 bpm, FR 30 irpm, Tax 36,5 °C, SpO2 98% em ar ambiente; bom estado geral, senta sem apoio.",
+                pergunta: "Do ponto de vista do desenvolvimento cognitivo de Piaget, o comportamento do lactente de procurar o objeto escondido demonstra a aquisição da",
+                alternativas: { A: "função semiótica do estágio pré-operatório.", B: "causalidade fenomenalística do pensamento animista.", C: "noção de permanência do objeto do estágio sensório-motor.", D: "reversibilidade lógica do estágio de operações concretas." },
+                gabarito: "C",
+                justCorreta: "A noção de permanência do objeto é o principal marco do estágio sensório-motor de Piaget (0 a 2 anos). Consiste na compreensão de que os objetos continuam existindo mesmo quando não são percebidos pelos sentidos. Essa habilidade (que se desenvolve entre os 6 e 12 meses) permite que o bebê procure objetos escondidos e também está ligada ao surgimento da ansiedade de separação (choro ao perder a mãe de vista).",
+                justDistratoras: "(A) A função semiótica (capacidade de usar símbolos) marca o estágio pré-operatório (2 a 7 anos).\n(B) A causalidade fenomenalística (pensamento mágico) pertence ao estágio pré-operatório.\n(C) [A alternativa está correta].\n(D) A reversibilidade é uma característica do estágio de operações concretas (7 a 11 anos)."
+            },
+            {
+                tema: "TEMA 1: Teorias da Aprendizagem e do Desenvolvimento Cognitivo",
+                num: 5,
+                enunciado: "Menina de 5 anos de idade é levada à Unidade de Pronto Atendimento (UPA) após tropeçar e bater a cabeça na quina da mesa de centro da sala. Apresenta pequeno hematoma subgaleal frontal, sem sinais de alarme. Durante o atendimento, a criança diz ao médico: \"A mesa foi muito má comigo, ela me bateu de propósito porque eu estava correndo\". Exame físico: PA 100 x 60 mmHg, FC 95 bpm, FR 20 irpm, Tax 36,7 °C, SpO2 99% em ar ambiente; criança ativa, reativa, Glasgow 15, exame neurológico sumário normal.",
+                pergunta: "A fala da criança reflete um padrão de pensamento típico de sua faixa etária no desenvolvimento cognitivo, denominado",
+                alternativas: { A: "animismo.", B: "reversibilidade.", C: "abstração dedutiva.", D: "fixação oral." },
+                gabarito: "A",
+                justCorreta: "O pensamento animista é uma característica central do estágio pré-operatório (2 a 7 anos) na teoria de Piaget. Consiste na tendência da criança de atribuir vida, sentimentos e intencionalidade a objetos inanimados (como a mesa \"má\" que bateu nela).",
+                justDistratoras: "(A) [A alternativa está correta].\n(B) A reversibilidade mental é adquirida apenas no estágio das operações concretas (7 a 11 anos).\n(C) A abstração dedutiva e a formulação de hipóteses surgem no estágio das operações formais (a partir dos 12 anos).\n(D) Fixação oral é um conceito da teoria psicossexual de Freud, relacionado a traumas ou excesso de gratificação na fase oral (0 a 2 anos), não aplicável ao pensamento lógico-cognitivo."
+            },
+            
+            // TEMA 2
+            {
+                tema: "TEMA 2: Psicanálise (Freud)",
+                num: 6,
+                enunciado: "Homem de 25 anos de idade, acompanhado no Centro de Atenção Psicossocial (CAPS) por transtorno de personalidade, frequentemente se envolve em brigas físicas no trânsito e em festas. Relata que \"quando sente raiva, não pensa em mais nada, apenas na vontade de destruir quem está na frente\", agindo de forma impulsiva e irracional, sem considerar as consequências legais ou o risco à própria vida. Exame físico: sinais vitais normais; mucosas coradas, escoriações em membros superiores decorrentes de briga recente.",
+                pergunta: "De acordo com o modelo estrutural da psicanálise de Freud, o comportamento do paciente é dominado pela instância psíquica caracterizada pelo",
+                alternativas: { A: "id, que opera segundo o princípio do prazer e a exigência de gratificação imediata.", B: "ego, que atua na mediação consciente por meio do princípio da realidade.", C: "superego, que exerce a censura moral pautada nas regras internalizadas.", D: "pré-consciente, que filtra os impulsos inaceitáveis antes de chegarem à ação motora." },
+                gabarito: "A",
+                justCorreta: "No modelo estrutural de Freud (Id, Ego, Superego), o Id é a instância mais primitiva, inata e inconsciente. Ele armazena a libido e os impulsos agressivos, sendo cego, irracional, impulsivo e orientado exclusivamente pelo princípio do prazer, buscando descarga e gratificação imediata sem medir consequências éticas ou lógicas. A impulsividade agressiva descrita denota forte predominância do Id.",
+                justDistratoras: "(A) [A alternativa está correta].\n(B) O Ego opera pelo princípio da realidade e tenta controlar o Id; no caso, o Ego está falhando em conter os impulsos.\n(C) O Superego é a instância moral e repressora; um paciente com tal nível de impulsividade destrutiva apresenta falhas na internalização do Superego.\n(D) O pré-consciente faz parte do modelo topográfico, não do estrutural, e refere-se a memórias acessíveis pela atenção, não sendo a instância motriz dos impulsos."
+            },
+            {
+                tema: "TEMA 2: Psicanálise (Freud)",
+                num: 7,
+                enunciado: "Mulher de 35 anos de idade comparece à Unidade Básica de Saúde (UBS) com queixas de insônia e ansiedade intensa. Relata que seu casamento está em crise porque tem convicção de que o marido a está traindo, apesar de não ter provas. Durante a consulta, relata que ultimamente tem sentido atração intensa por um colega de trabalho, mas afirma que \"jamais seria infiel, quem não presta é o meu marido\". Exame físico: PA 130 x 85 mmHg, FC 90 bpm, FR 18 irpm, Tax 36,5 °C, SpO2 98% em ar ambiente.",
+                pergunta: "O mecanismo de defesa do ego utilizado pela paciente para lidar com o conflito psíquico é a",
+                alternativas: { A: "sublimação.", B: "conversão orgânica.", C: "projeção.", D: "regressão." },
+                gabarito: "C",
+                justCorreta: "A projeção é um mecanismo de defesa em que o indivíduo atribui a outra pessoa impulsos, desejos ou conflitos inaceitáveis que são, na verdade, seus próprios. No caso, a paciente não aceita sua própria atração (infidelidade potencial) pelo colega de trabalho e projeta esse desejo no marido, acusando-o de traição.",
+                justDistratoras: "(A) A sublimação redireciona impulsos inaceitáveis para atividades socialmente aceitas e produtivas (ex: arte, esporte).\n(B) A conversão orgânica transforma um conflito psíquico em um sintoma físico (ex: paralisia motora sem substrato neurológico).\n(C) [A alternativa está correta].\n(D) A regressão envolve o retorno a padrões de comportamento infantis diante de situações de estresse."
+            },
+            {
+                tema: "TEMA 2: Psicanálise (Freud)",
+                num: 8,
+                enunciado: "Homem de 62 anos de idade, tabagista (40 maços/ano) e portador de Doença Pulmonar Obstrutiva Crônica (DPOC), é atendido na Unidade Básica de Saúde (UBS). O médico da família o orienta mais uma vez sobre a necessidade imperativa de cessar o tabagismo. O paciente responde: \"Doutor, eu só fumo porque o estresse no meu trabalho é insuportável e o cigarro me acalma; além disso, meu avô fumou a vida toda e morreu aos 95 anos de causas naturais\". Exame físico: PA 140 x 90 mmHg, FC 88 bpm, FR 22 irpm, Tax 36,4 °C, SpO2 93% em ar ambiente; murmúrio vesicular globalmente diminuído com sibilos expiratórios esparsos.",
+                pergunta: "O paciente utiliza o mecanismo de defesa do ego conhecido como",
+                alternativas: { A: "recalcamento.", B: "formação reativa.", C: "racionalização.", D: "deslocamento." },
+                gabarito: "C",
+                justCorreta: "A racionalização consiste em criar elaborações racionais, lógicas e socialmente aceitáveis para justificar comportamentos, sentimentos ou fracassos que, no fundo, são motivados por impulsos inaceitáveis ou por dependência (no caso, a dependência química da nicotina e a incapacidade de parar). O paciente cria desculpas lógicas (\"me acalma\", \"meu avô não morreu disso\") para não enfrentar a realidade nociva do vício.",
+                justDistratoras: "(A) O recalcamento é a repressão profunda de desejos intoleráveis para o inconsciente.\n(B) Na formação reativa, a pessoa age de maneira oposta ao que sente inconscientemente.\n(C) [A alternativa está correta].\n(D) No deslocamento, um impulso direcionado a um objeto inacessível ou perigoso é redirecionado a um substituto seguro."
+            },
+            {
+                tema: "TEMA 2: Psicanálise (Freud)",
+                num: 9,
+                enunciado: "Mulher de 28 anos de idade é atendida na Unidade de Pronto Atendimento (UPA) com quadro de crise de ansiedade aguda após término de relacionamento. Em prantos, refere não suportar ficar sozinha e exige que a equipe \"resolva sua dor imediatamente\". A paciente apresenta baixa tolerância à frustração, fuma dois maços de cigarro por dia e ingere bebidas alcoólicas abusivamente. Exame físico: PA 150 x 95 mmHg, FC 110 bpm, FR 24 irpm, Tax 36,8 °C, SpO2 99% em ar ambiente; fácies de angústia, tremores finos em extremidades.",
+                pergunta: "Segundo o modelo genético do desenvolvimento psicossexual de Freud, o quadro de grande dependência emocional, aliado aos comportamentos compensatórios orais, sugere uma fixação psíquica na fase",
+                alternativas: { A: "oral.", B: "anal.", C: "fálica.", D: "de latência." },
+                gabarito: "A",
+                justCorreta: "Segundo Freud, a fase oral (0 a 2 anos) tem a boca como zona erógena. Fixações ou regressões a essa fase podem ocasionar características de personalidade marcadas por imensa dependência emocional, medo de desamparo, baixa tolerância à frustração e comportamentos compulsivos ligados à boca, como comer em excesso, falar compulsivamente, alcoolismo e tabagismo.",
+                justDistratoras: "(A) [A alternativa está correta].\n(B) Fixação na fase anal (2 a 4 anos) tende a gerar perfis controladores, obsessivo-compulsivos, retentivos, com ambivalência emocional (amor e ódio) e necessidade extrema de ordem.\n(C) A fase fálica (4 a 6 anos) é marcada pelo Complexo de Édipo e questões de poder/castração.\n(D) A fase de latência (6 anos até puberdade) é o período de repressão dos impulsos sexuais e canalização da energia para atividades sociais e escolares."
+            },
+            {
+                tema: "TEMA 2: Psicanálise (Freud)",
+                num: 10,
+                enunciado: "Mulher de 22 anos de idade é levada ao Pronto-Socorro com quadro súbito de paralisia e anestesia \"em luva\" no membro superior direito, ocorrido após uma violenta discussão familiar. A avaliação neurológica cuidadosa não evidencia alterações de reflexos, tônus ou distribuição em dermátomos anatômicos compatíveis com lesão orgânica; exames de imagem do encéfalo são normais. Exame físico: sinais vitais normais, paciente parece despreocupada em relação à severidade do seu sintoma motor (la belle indifférence).",
+                pergunta: "Na teoria psicanalítica, o mecanismo de defesa inconsciente caracterizado pela tradução de um conflito psíquico insuportável em um sintoma físico somático é a",
+                alternativas: { A: "conversão orgânica.", B: "sublimação.", C: "negação.", D: "formação reativa." },
+                gabarito: "A",
+                justCorreta: "A conversão orgânica (ou histeria de conversão) ocorre quando um conflito psíquico intolerável, associado a forte angústia, é descarregado ou \"somatizado\" sob a forma de um sintoma físico que simboliza o conflito (paralisias, cegueira, convulsões não epilépticas), sem base orgânica explicável anatômica ou fisiologicamente.",
+                justDistratoras: "(A) [A alternativa está correta].\n(B) Sublimação é a modificação de impulsos destrutivos para atividades culturalmente aceitas.\n(C) A negação é a recusa psíquica de reconhecer um aspecto doloroso da realidade externa, sem necessariamente gerar um sintoma motor incapacitante.\n(D) Formação reativa é expressar de forma exagerada um comportamento diametralmente oposto ao impulso inaceitável recalcado."
+            },
+
+            // TEMA 3
+            {
+                tema: "TEMA 3: Psicanálise de Winnicott e Marcos do Desenvolvimento (DNPM)",
+                num: 11,
+                enunciado: "Lactente de 18 meses de idade é levado pela mãe à Unidade de Pronto Atendimento (UPA) com quadro de febre e tosse. Durante o exame clínico, o menino segura firmemente um pedaço de tecido velho e desgastado, recobrindo parte do rosto com ele. A mãe, visivelmente incomodada, relata ao médico: \"Doutor, ele não larga esse pano sujo para nada, nem para dormir, e eu quero jogar isso fora hoje mesmo\". Exame físico: PA 90 x 60 mmHg, FC 120 bpm, FR 32 irpm, Tax 38,2 °C, SpO2 96% em ar ambiente; criança calma apenas enquanto segura o tecido.",
+                pergunta: "De acordo com a teoria de Donald Winnicott, a conduta adequada do médico da família e comunidade diante da queixa da mãe é",
+                alternativas: { A: "orientar o descarte imediato do objeto, visando à prevenção de patologias do apego inseguro.", B: "prescrever a substituição do objeto por chupetas para favorecer a sublimação dos impulsos orais.", C: "explicar que o objeto exerce função de segurança contra a angústia de separação e não deve ser retirado abruptamente.", D: "alertar que a dependência contínua do objeto nessa faixa etária é um sinal de psicose infantil incipiente." },
+                gabarito: "C",
+                justCorreta: "Na teoria de Donald Winnicott, esse pano é um \"objeto transicional\". Ele atua em um espaço intermediário entre o mundo interno e externo, auxiliando a criança na passagem da fase de dependência absoluta materna para a independência, ajudando a tolerar a angústia de separação da mãe. É um fenômeno psíquico saudável, estruturante, e a retirada abrupta pode ser traumática para o desenvolvimento emocional infantil.",
+                justDistratoras: "(A) O uso de objetos transicionais é indicativo de saúde mental e desenvolvimento da capacidade de simbolização, não de apego patológico.\n(B) A substituição forçada invalida a escolha simbólica da criança e não encontra amparo na teoria das relações objetais de Winnicott.\n(C) [A alternativa está correta].\n(D) A relação com objetos transicionais é um fenômeno normal na infância, essencial para a construção do self e da criatividade, sem nenhuma relação necessária com psicoses."
+            },
+            {
+                tema: "TEMA 3: Psicanálise de Winnicott e Marcos do Desenvolvimento (DNPM)",
+                num: 12,
+                enunciado: "Mulher de 22 anos de idade leva seu filho de 3 meses à Unidade Básica de Saúde (UBS) para puericultura. A mãe apresenta olhar vago, afeto embotado e relata choro fácil em domicílio. Durante o exame, o bebê começa a chorar assustado, e a mãe não o pega no colo, permanecendo estática na cadeira; o médico precisa amparar a criança. Exame físico do bebê: sinais vitais normais; desenvolvimento neuropsicomotor adequado.",
+                pergunta: "Na perspectiva de Donald Winnicott, o quadro materno compromete precocemente a função psíquica que propicia a sustentação emocional do bebê, fundamental para a sua integração inicial, denominada",
+                alternativas: { A: "handling.", B: "holding.", C: "apresentação de objetos.", D: "função semiótica." },
+                gabarito: "B",
+                justCorreta: "O holding (sustentação emocional) é uma função primária da \"mãe suficientemente boa\", referindo-se não só a segurar fisicamente, mas a abrigar e conter o bebê emocionalmente, protegendo-o contra angústias impensáveis (como a de despedaçar-se) e promovendo a integração do \"eu sou\". A mãe com provável depressão pós-parto falha nesta provisão fundamental de segurança.",
+                justDistratoras: "(A) O handling (manejo físico) refere-se especificamente aos cuidados com o corpo (ninar, dar banho), que promovem o que Winnicott chama de \"personalização\" (habitar o próprio corpo).\n(B) [A alternativa está correta].\n(C) A apresentação de objetos diz respeito a introduzir o mundo real (brinquedos, o peito) no momento exato em que o bebê \"cria\" o objeto na sua onipotência mágica.\n(D) Função semiótica é a capacidade de representação simbólica do estágio pré-operatório de Piaget."
+            },
+            {
+                tema: "TEMA 3: Psicanálise de Winnicott e Marcos do Desenvolvimento (DNPM)",
+                num: 13,
+                enunciado: "Lactente de 9 meses de idade é trazido à Unidade Básica de Saúde (UBS) pela avó para consulta de rotina. Ela quer saber se o neto está se desenvolvendo adequadamente em relação à coordenação, mobilidade e cognição. Exame físico: PA não aferida, FC 115 bpm, FR 28 irpm, Tax 36,6 °C, SpO2 98% em ar ambiente. Peso e estatura no percentil 50.",
+                pergunta: "Os marcos do desenvolvimento neuropsicomotor (DNPM) normais esperados para a idade desse paciente incluem",
+                alternativas: { A: "engatinhar, movimento de \"pinça\" e capacidade de ficar de pé segurando em móveis.", B: "sorrir socialmente, sustentar a cabeça e rolar de bruços para as costas.", C: "andar sem apoio, falar duas palavras com significado e dar tchau.", D: "usar colher de forma independente, correr de forma desajeitada e chutar uma bola." },
+                gabarito: "A",
+                justCorreta: "Aos 9 meses, os principais marcos do DNPM são: na motricidade grossa, o lactente já engatinha com eficiência e fica de pé com apoio em móveis; na motricidade fina, desenvolve o movimento de \"pinça\" (polegar e indicador); na área cognitiva/social, brinca de esconde-esconde e procura objetos escondidos.",
+                justDistratoras: "(A) [A alternativa está correta].\n(B) Sorriso social (2 meses), sustentação cefálica firme (3 meses) e rolar (4 a 5 meses) são marcos mais precoces.\n(C) Andar sem apoio, dar tchau e falar palavras com significado (ex: mama, papa) consolida-se em torno dos 12 meses.\n(D) Uso da colher, correr desajeitadamente e chutar bola são marcos alcançados entre 15 e 18 meses."
+            },
+            {
+                tema: "TEMA 3: Psicanálise de Winnicott e Marcos do Desenvolvimento (DNPM)",
+                num: 14,
+                enunciado: "Criança de 2 anos (24 meses) de idade comparece à Unidade Básica de Saúde (UBS) para avaliação. Os pais estão ansiosos comparando o filho com outras crianças da creche. Exame físico: PA 90 x 60 mmHg, FC 100 bpm, FR 22 irpm, Tax 36,5 °C, SpO2 98% em ar ambiente; criança eupneica, corada.",
+                pergunta: "Ao avaliar os marcos do desenvolvimento infantil, quais achados evidenciam um desenvolvimento adequado para a idade dessa criança?",
+                alternativas: { A: "Pular de um pé só, usar tesoura sem ponta e vestir-se de forma independente.", B: "Andar bem sozinha, usar 10 palavras isoladas e empilhar apenas 2 blocos.", C: "Pular com os dois pés fora do chão, construir torres de 6 blocos e formar frases curtas de 3 palavras.", D: "Sentar sem apoio, fazer pinça grossa e estranhar pessoas que não são do convívio." },
+                gabarito: "C",
+                justCorreta: "Aos 2 anos (24 meses), espera-se que a criança já tenha aprimorado a coordenação motora a ponto de pular com ambos os pés fora do chão e construir torres com 6 blocos. Na linguagem, ocorre grande explosão (vocabulário maior) e a formação de frases curtas simples com 2 a 3 palavras (\"eu quero água\").",
+                justDistratoras: "(A) Ficar num pé só, usar tesouras e desenhar figuras humanas são marcos dos 4 a 5 anos.\n(B) Andar sozinha, usar poucas palavras soltas e empilhar apenas 2 blocos corresponde ao desenvolvimento típico de 15 a 18 meses; aos 24 meses seria um leve atraso.\n(C) [A alternativa está correta].\n(D) Sentar sem apoio e estranhar desconhecidos ocorre aos 7 a 8 meses; a pinça surge aos 9 meses."
+            },
+            {
+                tema: "TEMA 3: Psicanálise de Winnicott e Marcos do Desenvolvimento (DNPM)",
+                num: 15,
+                enunciado: "Menina de 4 anos de idade é atendida na Unidade Básica de Saúde (UBS) acompanhada da mãe. A mãe relata que a criança é bastante ativa, vai à pré-escola e adora desenhar. Exame físico: PA 95 x 60 mmHg, FC 90 bpm, FR 20 irpm, Tax 36,6 °C, SpO2 99% em ar ambiente; mucosas coradas, hidratada. Ausculta cardíaca e pulmonar sem alterações.",
+                pergunta: "A conduta adequada na avaliação do desenvolvimento neuropsicomotor dessa criança é verificar se ela já adquiriu as habilidades de",
+                alternativas: { A: "empilhar 6 blocos, correr desajeitadamente e apontar para 3 partes do corpo.", B: "subir e descer escadas alternando os pés, pedalar triciclo e brincar de faz de conta.", C: "ficar em um pé só por alguns segundos, usar tesoura sem ponta e desenhar uma pessoa com 2 a 4 partes do corpo.", D: "pular corda de forma ritmada, contar até 10 e conhecer pelo menos 4 cores diferentes." },
+                gabarito: "C",
+                justCorreta: "Aos 4 anos, a prontidão motora fina e grossa permite à criança equilibrar-se num pé só, manusear objetos como tesouras sem ponta e apresentar evolução no desenho (início do desenho da figura humana, o \"boneco palito\", com cabeça, braços e pernas). Socialmente, prefere brincar com outras crianças e entende regras básicas.",
+                justDistratoras: "(A) Estes são marcos esperados mais precocemente, entre 18 meses e 2 anos.\n(B) Subir alternando passos, triciclo e jogos simbólicos (\"faz de conta\" intenso) são o clímax dos 3 anos de idade.\n(C) [A alternativa está correta].\n(D) Pular corda, vestir-se sozinha completamente, contar estruturadamente até 10 ou mais e conhecer cores consolida-se aos 5 anos."
+            },
+
+            // TEMA 4
+            {
+                tema: "TEMA 4: Teoria do Apego (John Bowlby)",
+                num: 16,
+                enunciado: "Lactente de 14 meses de idade está na sala de espera da Unidade Básica de Saúde (UBS). Durante a consulta, a mãe precisa ir ao banheiro e deixa a criança no consultório médico. A criança imediatamente chora com intensidade. Quando a mãe retorna minutos depois, a criança corre para seus braços, cessa o choro em poucos segundos e logo volta a brincar ativamente com os blocos no tapete da sala. Exame físico: PA não aferida, FC 110 bpm, FR 24 irpm, Tax 36,7 °C, SpO2 98% em ar ambiente.",
+                pergunta: "O comportamento da criança ilustra uma resposta esperada para o estilo de vínculo primário descrito por Mary Ainsworth como",
+                alternativas: { A: "apego inseguro-evitativo.", B: "apego ambivalente.", C: "apego seguro.", D: "desapego protestante." },
+                gabarito: "C",
+                justCorreta: "No padrão de apego seguro (desenvolvido através da técnica da \"Situação Estranha\" de Mary Ainsworth), a criança sofre com a separação temporária do cuidador primário e protesta (choro), mas possui a confiança internalizada de que a mãe retornará. Ao reencontro, a criança busca e aceita o conforto materno de forma rápida, organizando-se emocionalmente e usando a mãe como \"base segura\" para retomar a exploração do ambiente.",
+                justDistratoras: "(A) No apego inseguro-evitativo, a criança reage com aparente indiferença à saída e ao retorno da mãe, suprimindo ativamente as demonstrações de afeto e angústia.\n(B) No apego ambivalente, a criança sofre intensamente na separação e, no retorno, alterna entre querer colo e rejeitar a mãe agressivamente, não conseguindo se acalmar para brincar.\n(C) [A alternativa está correta].\n(D) Os estágios de \"Protesto, Desespero e Desapego\" foram descritos por Bowlby para privações prolongadas, não para separações breves."
+            },
+            {
+                tema: "TEMA 4: Teoria do Apego (John Bowlby)",
+                num: 17,
+                enunciado: "Homem de 42 anos de idade, empresário de sucesso, busca atendimento psiquiátrico ambulatorial por insistência da parceira atual. Ela queixa-se de que ele é \"frio\" e distante emocionalmente. O paciente relata não entender as queixas, afirmando: \"Eu não preciso de ninguém para ser feliz. Considero as relações íntimas superestimadas e prefiro resolver meus problemas sozinho\". Aplica-se a Escala Brasileira de Apego-Adulto (EBRAPEG-A), que revela altos níveis de evitação. Exame físico: PA 130 x 80 mmHg, FC 75 bpm, FR 16 irpm, Tax 36,5 °C, SpO2 99% em ar ambiente.",
+                pergunta: "No contexto das dimensões de apego adulto (modelo de Bartholomew e Horowitz), o paciente apresenta o padrão de apego do tipo",
+                alternativas: { A: "desinvestido (ou dismissing), caracterizado por um modelo mental positivo de si e negativo dos outros.", B: "temeroso, caracterizado por um modelo mental negativo tanto de si quanto dos outros.", C: "preocupado, caracterizado por um modelo mental negativo de si e positivo dos outros.", D: "seguro, no qual a independência afetiva e profissional sobrepõe-se à codependência." },
+                gabarito: "A",
+                justCorreta: "Indivíduos com o estilo de apego desinvestido (evitativo) nutrem uma visão positiva de seu próprio valor (autossuficiência), mas têm expectativas fortemente negativas sobre a confiabilidade e disponibilidade dos outros. Para evitar decepções, negam defensivamente a importância da intimidade e evitam a proximidade afetiva profunda.",
+                justDistratoras: "(A) [A alternativa está correta].\n(B) O indivíduo temeroso teme a rejeição porque se vê de forma negativa (indigno) e vê os outros de forma negativa, desejando, porém, a intimidade, mas evitando-a pelo medo do sofrimento.\n(C) O indivíduo preocupado (ansioso) tem visão negativa de si e positiva dos outros, sendo hiperdependente, ciumento e desesperado por aprovação constante.\n(D) O apego seguro envolve modelo positivo de si e dos outros, sentindo-se confortável tanto com a intimidade quanto com a autonomia, o que não reflete a frieza extrema descrita no caso."
+            },
+            {
+                tema: "TEMA 4: Teoria do Apego (John Bowlby)",
+                num: 18,
+                enunciado: "Lactente de 10 meses de idade é avaliado na enfermaria de pediatria de um hospital terciário. Foi institucionalizado em um abrigo aos 6 meses de vida, após perda abrupta de seus pais em um acidente. Desde a admissão no abrigo, não teve um cuidador de referência fixo. A equipe de enfermagem relata que o bebê é extremamente apático, raramente chora para solicitar necessidades, perdeu peso nos últimos meses e apresenta sucessivos quadros infecciosos de vias aéreas e gastrointestinais. Exame físico: PA 85 x 55 mmHg, FC 120 bpm, FR 30 irpm, Tax 36,8 °C, SpO2 97% em ar ambiente; paciente hipoativo, contato visual pobre, fácies tristonha.",
+                pergunta: "O quadro psiquiátrico de graves danos biopsicossociais provocado por privação materna e institucionalização precoce é classicamente descrito por Spitz como",
+                alternativas: { A: "psicose simbiótica infantil.", B: "esquizofrenia de início precoce.", C: "transtorno de interação social desinibida.", D: "depressão anaclítica (hospitalismo)." },
+                gabarito: "D",
+                justCorreta: "A depressão anaclítica, ou hospitalismo, foi descrita pelo psicanalista René Spitz ao observar bebês que haviam desenvolvido um apego normal nos primeiros meses, mas que foram abruptamente separados da mãe (privação materna) e colocados em instituições sem figuras substitutas adequadas. Evoluíam clinicamente com severo retraimento, recusa alimentar, predisposição a infecções graves, rebaixamento intelectual e apatia profunda.",
+                justDistratoras: "(A) Psicose simbiótica (conceito de Margaret Mahler) relaciona-se a falhas extremas na individuação-separação, não se enquadrando como consequência primária de privação materna por institucionalização no conceito clássico.\n(B) A esquizofrenia infantil possui bases genético-biológicas dominantes com sintomas psicóticos, e não se configura puramente pela falta de privação de um objeto primário de apego.\n(C) Transtorno de interação social desinibida cursa com comportamentos sem cautela com estranhos, o que difere da severa apatia e retraimento descritos no hospitalismo.\n(D) [A alternativa está correta]."
+            },
+            {
+                tema: "TEMA 4: Teoria do Apego (John Bowlby)",
+                num: 19,
+                enunciado: "Mulher de 32 anos de idade é encaminhada ao ambulatório de saúde mental. Possui histórico de três casamentos que terminaram devido ao \"ciúme doentio\" e constante exigência de provas de amor. A paciente chora compulsivamente e relata: \"Eu sempre acho que não sou boa o bastante e que eles vão me abandonar por alguém melhor. Eu vivo sufocando meus parceiros\". Exame físico: PA 120 x 80 mmHg, FC 88 bpm, FR 18 irpm, Tax 36,5 °C, SpO2 99% em ar ambiente; paciente chorosa.",
+                pergunta: "O estilo de apego adulto, segundo a classificação que combina a percepção do modelo de si e do outro, evidenciado por essa paciente é o",
+                alternativas: { A: "desinvestido.", B: "seguro.", C: "preocupado (ou ansioso-ambivalente).", D: "temeroso." },
+                gabarito: "C",
+                justCorreta: "O apego adulto preocupado (ansioso-ambivalente) ocorre quando o modelo de si é negativo (sensação de desvalor e inaptidão) e o modelo dos outros é positivo. Isso faz com que a pessoa seja altamente codependente da aceitação do parceiro romântico para tentar preencher seu déficit de autoestima, gerando ciúme extremo, medo crônico de abandono e relações asfixiantes (dinâmica amor/ódio).",
+                justDistratoras: "(A) O desinvestido foge ativamente da intimidade devido à visão negativa do outro.\n(B) O seguro lida bem com a autonomia do parceiro e sente-se merecedor de amor.\n(C) [A alternativa está correta].\n(D) O temeroso quer intimidade, mas a evita ativamente pelo medo avassalador de sofrer rejeição, mantendo distância de relacionamentos fixos."
+            },
+            {
+                tema: "TEMA 4: Teoria do Apego (John Bowlby)",
+                num: 20,
+                enunciado: "Durante uma discussão de caso em uma Unidade Básica de Saúde (UBS), o médico da família e comunidade explica à equipe a importância do vínculo seguro entre a mãe e o recém-nascido, baseado na Teoria do Apego de John Bowlby. Para fundamentar a premissa de que o apego possui motivação biológica de busca de segurança e afeto, desvinculada exclusivamente da nutrição, o médico cita os estudos clássicos etológicos.",
+                pergunta: "Os experimentos etológicos que sustentaram a matriz conceitual da Teoria do Apego, contrapondo-se à visão psicanalítica clássica de que o apego era subproduto da satisfação da libido via alimentação, foram realizados por",
+                alternativas: { A: "Jean Piaget, através da observação de conservação de massas.", B: "B. F. Skinner, mediante caixas de condicionamento com reforços alimentares.", C: "Harry Harlow, utilizando macacos rhesus e \"mães artificiais\" de arame e pano.", D: "Georges Canguilhem, estudando a capacidade normativa de adaptação ao meio ambiente." },
+                gabarito: "C",
+                justCorreta: "O pesquisador Harry Harlow realizou os experimentos cruciais com filhotes de macaco rhesus, demonstrando que eles passavam o tempo todo agarrados a uma \"mãe substituta\" macia feita de tecido macio (que provia conforto e segurança tátil) e só procuravam a mãe de arame gelado, que continha a mamadeira, estritamente quando tinham fome. Isso provou cientificamente a Bowlby que a base primária do vínculo não é a alimentação (pulsão instintual da fome/libido), mas sim a necessidade inata e evolutiva de segurança e contato afetivo.",
+                justDistratoras: "(A) Piaget focou na epistemologia genética do desenvolvimento do pensamento cognitivo, não nos fundamentos biológicos do apego.\n(B) Skinner liderou o behaviorismo radical (condicionamento operante por consequências e reforços), que nega constructos internos como o afeto como matriz.\n(C) [A alternativa está correta].\n(D) Canguilhem foi filósofo da ciência, responsável pela distinção crítica entre o normal e o patológico na medicina, sem relação com os experimentos etológicos do apego primário."
+            },
+
+            // TEMA 5
+            {
+                tema: "TEMA 5: Normalidade e Saúde Mental",
+                num: 21,
+                enunciado: "Homem de 48 anos de idade, diabético tipo 2 há 10 anos, realiza acompanhamento na Unidade Básica de Saúde (UBS). O paciente relata que, após sofrer uma amputação de pododáctilo, modificou totalmente sua vida: organizou a dieta rigorosamente, passou a monitorar as glicemias, mudou de profissão para algo que exige menos impacto físico e hoje se considera \"alguém que vive muito bem, mesmo com as limitações da doença\". Exame físico: PA 130 x 80 mmHg, FC 78 bpm, FR 16 irpm, Tax 36,5 °C, SpO2 98% em ar ambiente; coto cirúrgico cicatrizado e sem sinais flogísticos.",
+                pergunta: "Sob a perspectiva filosófica de Georges Canguilhem a respeito do normal e do patológico, o estado atual do paciente reflete que",
+                alternativas: { A: "o estado patológico representa um vazio total de normas de vida.", B: "o patológico é apenas uma variação estatística, não impactando a experiência da pessoa.", C: "o paciente encontrou uma nova normatividade de vida, estabelecendo outras normas para se adaptar ao meio.", D: "a ausência do \"completo bem-estar físico e mental\" caracteriza o estado irreversível da alienação em saúde." },
+                gabarito: "C",
+                justCorreta: "Para Canguilhem, a doença ou o estado patológico não é meramente a ausência de normalidade, mas a instauração de uma outra forma de normalidade, uma nova normatividade. Viver é estabelecer normas. Quando o indivíduo adoece cronicamente, as antigas normas perdem validade e seu organismo (e sua vida psicossocial) precisa estatuir novas normas adaptativas para lidar com a nova realidade fisiológica e anatômica (no caso, a amputação e a dieta rigorosa).",
+                justDistratoras: "(A) Para Canguilhem, a vida nunca está destituída de normas; a doença reduz a margem de manobra do indivíduo, mas há instauração de uma norma de sobrevivência.\n(B) Canguilhem critica a visão puramente quantitativa (estatística), afirmando que a doença é uma experiência existencial real que altera radicalmente o comportamento do doente.\n(C) [A alternativa está correta].\n(D) Canguilhem contesta a definição da OMS de \"completo bem-estar\" como utópica e defende que estar \"normal\" é ter flexibilidade normativa (capacidade de adoecer e se curar, ou de adaptar-se)."
+            },
+            {
+                tema: "TEMA 5: Normalidade e Saúde Mental",
+                num: 22,
+                enunciado: "Homem de 26 anos de idade é admitido na Unidade de Pronto Atendimento (UPA) trazido pela Polícia Militar após causar confusão em um banco. O paciente apresenta agitação psicomotora, logorreia, delírios de grandeza (afirma ser o dono do banco) e necessidade diminuída de sono há cinco dias. Durante a avaliação médica, o paciente ri e grita: \"Eu nunca estive tão perfeito, eu sou Deus, a minha saúde é inabalável!\". Exame físico: PA 140 x 90 mmHg, FC 115 bpm, FR 24 irpm, Tax 37,2 °C, SpO2 99% em ar ambiente.",
+                pergunta: "O relato do paciente sobre o seu estado mental evidencia a falha crítica de qual critério isolado de definição de normalidade em psicopatologia?",
+                alternativas: { A: "Normalidade funcional.", B: "Normalidade estatística.", C: "Normalidade subjetiva.", D: "Normalidade como processo." },
+                gabarito: "C",
+                justCorreta: "A normalidade subjetiva baseia-se na percepção do próprio indivíduo sobre seu estado de saúde e nível de sofrimento. É um critério falho e perigoso se usado isoladamente na psiquiatria, pois em estados de mania aguda (transtorno bipolar) ou de surto psicótico com perda de insight, o paciente sente-se patologicamente bem, grandioso, não possuindo capacidade crítica para julgar a gravidade de seu quadro patológico.",
+                justDistratoras: "(A) A normalidade funcional avalia o quanto a condição prejudica as funções vitais, laborais e sociais. A funcionalidade do paciente no caso está claramente quebrada, evidenciando sua doença de forma objetiva aos outros.\n(B) A normalidade estatística trabalha com curvas de Gauss, definindo o patológico como desvios numéricos da maioria populacional.\n(C) [A alternativa está correta].\n(D) Normalidade como processo enxerga a adaptação e fases do ciclo de vida, mas a falha ilustrada pela ausência de percepção de doença na vigência de sintomas maníacos expõe o limite do critério puramente subjetivo."
+            },
+            {
+                tema: "TEMA 5: Normalidade e Saúde Mental",
+                num: 23,
+                enunciado: "Durante uma roda de conversa em uma Unidade Básica de Saúde (UBS) sobre o papel da psiquiatria ao longo dos séculos, uma psiquiatra discorre sobre a evolução do olhar médico. Ela enfatiza como, durante os séculos XVII e XVIII na Europa, ocorreu o grande internamento, onde hospícios recolhiam, de forma indiferenciada, doentes mentais, mendigos, prostitutas, criminosos e opositores políticos sob as ordens estatais, revelando o controle da desordem social.",
+                pergunta: "O referencial histórico que sustenta que a \"loucura não é um fato natural ou biológico puramente objetivo, mas uma construção histórica produzida pelas relações de poder, moral e exclusão de determinada sociedade\" provém da obra de",
+                alternativas: { A: "Michel Foucault.", B: "B. F. Skinner.", C: "Sigmund Freud.", D: "Jean Piaget." },
+                gabarito: "A",
+                justCorreta: "Michel Foucault, no célebre livro \"História da Loucura na Idade Clássica\", demonstrou como a fronteira da razão e do desatino (loucura) foi traçada institucionalmente. A psiquiatria nasceu atrelada a estruturas estatais de internamento e controle de minorias marginais ao modelo de produtividade e normalidade vigente, atuando, além do espaço médico, como árbitro moral (\"monólogo da razão sobre a loucura\").",
+                justDistratoras: "(A) [A alternativa está correta].\n(B) B. F. Skinner é um dos pais do behaviorismo, interessando-se pela modelagem do comportamento operante.\n(C) Sigmund Freud fundou a psicanálise, analisando o aparelho psíquico e os complexos inconscientes, mas sem a premissa macro de crítica sociológica-institucional desenvolvida por Foucault.\n(D) Piaget é autor da epistemologia genética do desenvolvimento cognitivo."
+            },
+            {
+                tema: "TEMA 5: Normalidade e Saúde Mental",
+                num: 24,
+                enunciado: "Em uma reunião do serviço de saúde mental da Unidade Básica de Saúde (UBS), discute-se o impacto dos manuais diagnósticos ao longo do tempo. O médico da família e comunidade relembra que, na primeira edição do Manual Diagnóstico e Estatístico de Transtornos Mentais (DSM-I) em 1952, a homossexualidade era listada como um transtorno psiquiátrico na categoria de \"desvios sexuais\", passível de tratamentos coercitivos, químicos e lobotomias, até ser removida posteriormente por força do avanço científico e de lutas civis.",
+                pergunta: "O evento supracitado constitui um exemplo histórico claro de que o estabelecimento de padrões de normalidade na medicina",
+                alternativas: { A: "consolida parâmetros fixos baseados apenas em evidências neurobiológicas imutáveis ao longo da história da medicina.", B: "ilustra a validade absoluta e universal da normalidade estatística como padrão superior de definição em saúde mental.", C: "sofre direta interferência de preceitos morais, ideológicos e socioculturais que medicalizam comportamentos considerados desviantes pela norma vigente.", D: "corrobora com a normalidade ideal proposta pela Organização Mundial de Saúde, isentando a psiquiatria de responsabilidades por controle social." },
+                gabarito: "C",
+                justCorreta: "O fato de a homossexualidade ter sido classificada como patologia psiquiátrica em edições antigas do DSM comprova a teoria sociológica (como exposta por Foucault) de que o rótulo de \"doença mental\" frequentemente serviu, na história da psiquiatria, para medicalizar questões puramente morais e controlar comportamentos que fugiam à norma cultural da época, e não por serem fenômenos estritamente biológicos. O que era um \"comportamento social desviante\" transformava-se em alvo de \"cura\" violenta.",
+                justDistratoras: "(A) O evento prova exatamente o contrário: o manual não era ancorado em biologia pura, mas em preconceito moral travestido de ciência.\n(B) A normalidade estatística mede frequências, mas o texto aborda o aspecto opressivo e ético da medicalização, não a demografia das orientações sexuais.\n(C) [A alternativa está correta].\n(D) A Organização Mundial da Saúde não isenta a psiquiatria; inclusive a revisão da CID/DSM visou corrigir esse erro crasso que resultou em abusos institucionalizados."
+            },
+            {
+                tema: "TEMA 5: Normalidade e Saúde Mental",
+                num: 25,
+                enunciado: "O médico de família e comunidade e os agentes comunitários de saúde (ACS) debatem o caso de um morador idoso, conhecido na comunidade por acumular pequenos objetos e enfeitar a calçada com tampinhas, sem causar prejuízo a terceiros ou a si mesmo. O filho do idoso solicitou uma internação psiquiátrica obrigatória. O médico invoca uma reflexão e lembra o clássico conto \"O Alienista\", de Machado de Assis, apontando para o risco da patologização excessiva dos comportamentos cotidianos e idiossincrasias humanas.",
+                pergunta: "Na obra literária citada pelo médico, a relação com o conceito de saúde e doença mental evidencia",
+                alternativas: { A: "o risco de que a pretensão de uma verdade científica objetiva seja utilizada de forma arbitrária como ferramenta de controle social e exclusão dos desvios da normalidade.", B: "a confirmação de que internações psiquiátricas precoces são a forma mais humana e segura de lidar com as esquizofrenias desorganizadas no nível de atenção primária.", C: "a necessidade de submeter todos os pacientes com hábitos excêntricos aos rigores da psicanálise freudiana para expurgar seus complexos narcísicos de fixação oral.", D: "a demonstração fidedigna de que apenas médicos altamente especializados devem diagnosticar o patológico, pois a loucura é um fato puramente orgânico." },
+                gabarito: "A",
+                justCorreta: "O Alienista, de Machado de Assis, satiriza a presunção do médico Simão Bacamarte, que adota critérios cada vez mais rigorosos, amplos e absurdos para a loucura, até acabar internando toda a cidade por meros traços de personalidade, vaidade ou excentricidade. A obra é uma forte alegoria da biopolítica e do perigo da ciência quando assume caráter dogmático e totalitário para definir fronteiras rígidas, arbitrárias e descontextualizadas entre sanidade e loucura.",
+                justDistratoras: "(A) [A alternativa está correta].\n(B) Machado de Assis usa a figura da Casa Verde (hospício) para criticar as internações indiscriminadas e o autoritarismo médico.\n(C) A obra ataca a presunção da ciência positivista da época em generalizar rótulos, e não apoia a padronização de tratamentos psicanalíticos universais (que nem existiam na concepção freudiana quando a obra foi redigida).\n(D) A ironia final do livro é o médico constatar que todos eram curados ou anormais e, sentindo-se o único normal, encarcera a si mesmo por julgar que sua perfeição absoluta era o verdadeiro desvio. Ele aponta para a falibilidade da ciência, não sua supremacia biológica."
+            },
+
+            // TEMA 6
+            {
+                tema: "TEMA 6: Habilidades de Comunicação e Comunicação de Má Notícia",
+                num: 26,
+                enunciado: "Mulher de 55 anos de idade comparece ao ambulatório de oncologia para buscar o resultado de biópsia excisional de nódulo mamário confirmando carcinoma ductal invasivo, um cenário de má notícia. O médico a recebe em um ambiente reservado e inicia o encontro buscando conhecer qual a visão da paciente em relação à sua condição atual. Pergunta: \"Dona Maria, antes de falarmos sobre o exame, a senhora poderia me contar o que o outro médico lhe disse e o que a senhora acha que está acontecendo com sua saúde?\". Exame físico: PA 130 x 80 mmHg, FC 88 bpm, FR 18 irpm, Tax 36,6 °C, SpO2 98% em ar ambiente.",
+                pergunta: "A conduta do profissional de saúde contempla qual etapa fundamental do protocolo SPIKES para comunicação de más notícias?",
+                alternativas: { A: "Setting up (S) – Planejamento prévio e arranjo do ambiente físico e preparação do caso.", B: "Perception (P) – Apreensão da percepção atual do paciente em relação à gravidade de seu estado clínico.", C: "Knowledge (K) – Fornecimento da informação principal de maneira parcelada, avaliando o choque da notícia.", D: "Emotions (E) – Acolhimento e nomeação empática das reações emocionais desencadeadas na consulta." },
+                gabarito: "B",
+                justCorreta: "A etapa P (Perception ou Percepção) do SPIKES visa alinhar o discurso do médico ao estado de consciência da doença do paciente. Antes de vomitar informações técnicas, o médico verifica qual o repertório mental que o paciente possui: se ele desconfia do câncer, se adota um viés de negação irrealista ou se já detém o conhecimento prévio da possibilidade.",
+                justDistratoras: "(A) A etapa S (Ambiente) trata de sentar-se, fechar portas, desligar celular e preparação intelectual prévia antes de o paciente falar.\n(B) [A alternativa está correta].\n(C) A etapa K (Conhecimento) refere-se ao ato do médico dar a informação (ex: \"Sinto dizer, a biópsia veio positiva\").\n(D) A etapa E (Emoções) diz respeito ao acolhimento explícito do pranto, medo ou raiva do paciente logo após ele escutar a má notícia."
+            },
+            {
+                tema: "TEMA 6: Habilidades de Comunicação e Comunicação de Má Notícia",
+                num: 27,
+                enunciado: "Homem de 68 anos de idade é atendido na Unidade de Pronto Atendimento (UPA) com quadro de abdome agudo, sendo diagnosticado infarto mesentérico extenso por tomografia computadorizada, com prognóstico cirúrgico sombrio. A família (esposa e dois filhos) aguarda notícias na sala de acolhimento. O plantonista entra na sala, senta-se, apresenta-se e, antes de comunicar os achados fáticos e irreversíveis das alças intestinais, emite um \"tiro de aviso\", dizendo pausadamente: \"Lamento muito, mas os resultados dos exames não mostram o que nós gostaríamos. O quadro é extremamente grave\".",
+                pergunta: "A técnica de emissão do \"tiro de aviso\" é recomendada nos protocolos de comunicação (como SPIKES) pois visa principalmente",
+                alternativas: { A: "antecipar o luto para reduzir os processos formais nos cuidados com as vias judiciais movidas por óbito intra-hospitalar.", B: "amortecer cognitivamente o impacto agudo, dando milissegundos de preparação emocional ao interlocutor antes do fato bruto.", C: "utilizar eufemismos com longas descrições fisiopatológicas difusas para mascarar a impotência terapêutica da equipe de plantão.", D: "obter rapidamente consentimento formal da família na terceira etapa (Invitation) para o uso de cuidados paliativos de conforto." },
+                gabarito: "B",
+                justCorreta: "O \"tiro de aviso\" (ex: \"Sinto dizer, mas as notícias não são boas\") na etapa K (Knowledge / Informação) serve para diminuir o choque imediato do cérebro frente à pior notícia possível (o óbito iminente ou uma doença limitante). Ele cria um preparo psíquico milissegundos antes do despejo total das informações brutas (ex: \"Ele teve um infarto em todo o intestino e tem poucas chances\").",
+                justDistratoras: "(A) O objetivo não tem cunho jurídico primário, mas sim acolhimento compassivo e redução do trauma emocional.\n(B) [A alternativa está correta].\n(C) É formalmente contraindicado o uso de jargões longos ou evasão discursiva durante a comunicação da má notícia, que deve ser clara, porém suportável.\n(D) A etapa I (Invitation / Convite) do SPIKES visa checar, antes de dar a notícia, quanto de detalhes a família quer saber; o tiro de aviso ocorre na etapa de transmitir os fatos."
+            },
+            {
+                tema: "TEMA 6: Habilidades de Comunicação e Comunicação de Má Notícia",
+                num: 28,
+                enunciado: "Mulher de 35 anos de idade descobre na Unidade Básica de Saúde (UBS) que sua sorologia para HIV foi reagente. O médico comunica a notícia de forma gradual, respeitando as etapas. Ao compreender o diagnóstico, a paciente se encolhe na cadeira e chora copiosamente, abaixando a cabeça e dizendo: \"A minha vida acabou, não vou ver meus filhos crescerem\". O médico aproxima a caixa de lenços de papel, aguarda o silêncio e diz em tom acolhedor: \"Eu percebo que essa notícia traz um medo muito grande sobre o futuro dos seus filhos; não posso curar, mas eu estarei aqui para acompanhá-la em todo o seu tratamento\". Exame físico: sinais vitais normais.",
+                pergunta: "O manejo emocional demonstrado pelo profissional alinha-se ao acrônimo TERNA, que indica, em sequência clínica e empática:",
+                alternativas: { A: "Transmitir informações complexas, Educar a paciente, Racionalizar o sofrimento psíquico, Negligenciar emoções negativas e Avaliar prognóstico biológico.", B: "Tatear os sinais não-verbais, Entender a emoção sem constranger, Respeitar a manifestação suspendendo julgamentos, Nomear o que a paciente está sentindo e Apoiar demonstrando vínculo.", C: "Tolerar queixas repetitivas, Encontrar culpas na transmissão, Rir das inverdades socioculturais do paciente, Negociar terapia antirretroviral e Adiar discussões existenciais.", D: "Terapia em grupo, Exigir estabilidade, Reparar o dano, Notificar vigilância e Aconselhar isolamento temporário protetivo." },
+                gabarito: "B",
+                justCorreta: "O acrônimo TERNA é uma mnemônica para o enfrentamento assertivo de respostas emocionais agudas do paciente: \n**T**atear (procurar e notar sinais de sofrimento não verbais);\n**E**ntender (esforçar-se empaticamente para ler a dor do outro);\n**R**espeitar (não pedir para engolir o choro, não julgar);\n**N**omear (ajudar o paciente validando e apontando o núcleo da dor: \"percebo que você tem medo\");\n**A**poiar (afiançar solidariedade clínica, \"eu cuidarei de você\").",
+                justDistratoras: "(A) Não se racionaliza sofrimento e muito menos se negligencia emoções; a atitude deve ser aprofundar-se respeitosamente na emoção.\n(B) [A alternativa está correta].\n(C) Tolerar e não-negociar/adiar não integram uma relação empática ativa.\n(D) Letras de inventário aleatório desvinculado dos preceitos humanísticos validados em habilidades de comunicação médica."
+            },
+            {
+                tema: "TEMA 6: Habilidades de Comunicação e Comunicação de Má Notícia",
+                num: 29,
+                enunciado: "Mulher de 40 anos de idade procura a Unidade Básica de Saúde (UBS) com queixas inespecíficas de dor abdominal, cefaleia tensionais crônicas e fadiga. Exames complementares solicitados em consultas anteriores retornaram todos dentro da normalidade. Na consulta atual, ao ser questionada sobre a evolução do quadro de dores, a paciente vira o olhar para o chão e responde secamente que as medicações \"nunca resolvem\". O médico da família nota o não-verbal esquivo, afasta o prontuário do computador, foca os olhos na paciente e faz um silêncio longo, convidativo.",
+                pergunta: "Com relação às bases e diferenças entre informação em saúde e comunicação efetiva/ativa, a postura adotada pelo médico ilustra",
+                alternativas: { A: "um desperdício de tempo clínico perante queixas poliqueixosas somatizantes, sendo mandatório encerrar rapidamente com a informação do laudo técnico normal.", B: "o exercício da informação clássica positivista, onde o emissor garante mecanicamente o fluxo de dados terapêuticos unidirecionalmente para o receptor.", C: "a primazia da escuta ativa e da atenção aos lapsos não verbais, identificando nos silêncios e posturas da paciente significados potenciais a serem explorados na anamnese.", D: "o uso da comunicação pré-verbal voltada à prescrição subliminar de psicofármacos inibidores da recaptação de serotonina." },
+                gabarito: "C",
+                justCorreta: "A comunicação em saúde diferencia-se do mero repasse de informações e de laudos de exames (o que a paciente já recebeu no passado sem sucesso clínico). Ao escutar genuinamente (escuta ativa) e não se fixar apenas no discurso direto, mas interpretar a postura corporal esquiva (linguagem não verbal) através do uso deliberado do silêncio, o médico da família cria a conexão (vínculo) fundamental da clínica ampliada para investigar medos, conflitos familiares ou violência de gênero subjacentes aos sintomas mal-explicados.",
+                justDistratoras: "(A) Atitudes de encerramento precipitado geram a clássica e falha relação de poliqueixosos que oneram repetidamente o sistema de saúde, piorando desfechos.\n(B) Informação unilateral não compreende as nuances do processo de decodificação de dores psicossomáticas; o texto ilustra uma postura dialógica (comunicação), não monológica.\n(C) [A alternativa está correta].\n(D) A comunicação pré-verbal e não verbal englobam vínculos primários emocionais de confiança, mas a prescrição \"subliminar\" não tem validade ética nem clínica documentada."
+            },
+            {
+                tema: "TEMA 6: Habilidades de Comunicação e Comunicação de Má Notícia",
+                num: 30,
+                enunciado: "Homem de 72 anos de idade, internado em Unidade de Terapia Intensiva (UTI) por pneumonia comunitária grave. Durante a troca de turno no hospital terciário, ocorre omissão na passagem de plantão verbal da informação de que o paciente é portador de insuficiência renal aguda oligúrica e alergia grave à penicilina registrada em nota médica pregressa oculta em pastas antigas do prontuário físico. O médico assuminte prescreve antibiótico não ajustado, levando à toxicidade cumulativa que gera complicação cardiovascular evitável.",
+                pergunta: "A ocorrência do evento adverso fatal atrelado ao colapso comunicacional ilustra a violação de um dos principais itens estipulados no planejamento da assistência.\n\nSegundo a Aliança Mundial para Segurança do Paciente, o cenário supracitado consolida a máxima de que",
+                alternativas: { A: "as falhas ativas individuais em ambientes de terapia intensiva excluem a importância do erro latente do sistema logístico de transferência de informações (handoff).", B: "o silenciamento passivo entre a equipe multiprofissional é parte rotineira da dependência da inteligência sistêmica e reduz morbidade hospitalar.", C: "a comunicação efetiva (clara, oportuna e precisa) entre os profissionais da saúde no ambiente hospitalar configura-se como uma das seis metas prioritárias internacionais de segurança do paciente.", D: "na ausência de tecnologia da informação e computadores, o risco inerente às perdas do processo comunicativo é totalmente legalizado e absorvido isentando a instituição." },
+                gabarito: "C",
+                justCorreta: "A comunicação inadequada, como a descrita nas falhas durante a transição do cuidado (handoffs, passagens de plantão) ou prescrições ilegíveis, é causadora direta de mais de 70% dos eventos adversos sentinela nos hospitais, segundo estatísticas mundiais. Devido à sua magnitude devastadora para a saúde humana (erros em medicação e condutas invasivas), a Organização Mundial da Saúde (OMS) colocou como Meta Internacional de Segurança do Paciente a necessidade de Melhorar a Comunicação Efetiva entre os Profissionais de Saúde.",
+                justDistratoras: "(A) Pelo conceito do \"Queijo Suíço\", a falha ativa (prescrever a droga sem ver) é precedida pelos buracos do erro sistêmico (falta de prontuário eletrônico eficiente, falta de check-list verbal guiado de passagem de plantão). \n(B) A comunicação silenciosa/passiva gera desastres e jamais reduz morbidades.\n(C) [A alternativa está correta].\n(D) A ausência de suporte material agrava o risco judicial da instituição e da equipe, não isentando as responsabilidades civil, criminal e de controle de qualidade pelo erro de fluxo."
+            }
+        ];
+
+        let answeredCount = 0;
+        let correctCount = 0;
+        const totalQuestoes = questoes.length;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            
+            questoes.forEach((q, index) => {
+                const qHtml = `
+                <div class="question-card bg-white shadow-md rounded-xl p-6 md:p-8 mb-8 border border-slate-100" id="q-${index}">
+                    <div class="text-sm font-semibold text-blue-600 mb-2 tracking-wide uppercase">${q.tema}</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 border-b pb-2">QUESTÃO ${q.num}</h3>
+                    
+                    <div class="text-slate-700 mb-5 leading-relaxed text-justify whitespace-pre-wrap">${q.enunciado}</div>
+                    
+                    <div class="font-bold text-slate-800 mb-6 whitespace-pre-wrap">${q.pergunta}</div>
+                    
+                    <div class="space-y-3 options-container">
+                        ${Object.keys(q.alternativas).map(key => `
+                            <button onclick="handleSelect(${index}, '${key}', '${q.gabarito}')" 
+                                    class="option-btn w-full text-left px-5 py-4 rounded-lg border border-slate-200 hover:bg-slate-50 hover:border-blue-300 flex items-start group relative">
+                                <span class="font-bold text-slate-700 mr-3 mt-0.5">(${key})</span>
+                                <span class="text-slate-700 flex-1">${q.alternativas[key]}</span>
+                                <i class="icon-status absolute right-4 top-1/2 -translate-y-1/2 text-xl hidden"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="feedback hidden mt-8 bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+                        <div class="bg-blue-600 text-white font-bold py-2 px-5 text-lg">GABARITO: ${q.gabarito}</div>
+                        <div class="p-5 md:p-6 space-y-4">
+                            <div>
+                                <h4 class="font-bold text-green-700 text-sm uppercase tracking-wide mb-1 flex items-center gap-2">
+                                    <i class="fas fa-check-circle"></i> Justificativa da Correta
+                                </h4>
+                                <p class="text-slate-700 text-sm leading-relaxed">${q.justCorreta}</p>
+                            </div>
+                            <div class="pt-4 border-t border-slate-200">
+                                <h4 class="font-bold text-slate-500 text-sm uppercase tracking-wide mb-2 flex items-center gap-2">
+                                    <i class="fas fa-times-circle"></i> Justificativa das Distratoras
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed whitespace-pre-wrap">${q.justDistratoras}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+                container.insertAdjacentHTML('beforeend', qHtml);
+            });
+        }
+
+        function handleSelect(questionIndex, selectedKey, correctKey) {
+            const card = document.getElementById(`q-${questionIndex}`);
+            
+            // Previne duplo clique
+            if(card.classList.contains('answered')) return;
+            card.classList.add('answered');
+
+            const isCorrect = selectedKey === correctKey;
+            
+            if(isCorrect) correctCount++;
+            answeredCount++;
+
+            // Atualiza botões
+            const buttons = card.querySelectorAll('.option-btn');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-slate-50', 'hover:border-blue-300');
+                const btnKey = btn.querySelector('span').innerText.replace(/[()]/g, '');
+                
+                const icon = btn.querySelector('.icon-status');
+                icon.classList.remove('hidden');
+
+                if(btnKey === correctKey) {
+                    btn.classList.add('bg-green-50', 'border-green-400');
+                    btn.classList.replace('text-slate-700', 'text-green-800');
+                    icon.classList.add('fas', 'fa-check-circle', 'text-green-500');
+                } else if(btnKey === selectedKey && !isCorrect) {
+                    btn.classList.add('bg-red-50', 'border-red-400');
+                    btn.classList.replace('text-slate-700', 'text-red-800');
+                    icon.classList.add('fas', 'fa-times-circle', 'text-red-500');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Mostra feedback
+            const feedback = card.querySelector('.feedback');
+            feedback.classList.remove('hidden');
+            feedback.classList.add('animate-fade-in');
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const textElement = document.getElementById('progress-text');
+            const barElement = document.getElementById('progress-bar');
+            
+            textElement.innerText = `${answeredCount} / ${totalQuestoes} respondidas`;
+            const percentage = (answeredCount / totalQuestoes) * 100;
+            barElement.style.width = `${percentage}%`;
+
+            if(answeredCount === totalQuestoes) {
+                const finalScore = document.getElementById('final-score');
+                const scoreText = document.getElementById('score-text');
+                
+                finalScore.classList.remove('hidden');
+                scoreText.innerHTML = `Você acertou <strong>${correctCount}</strong> de <strong>${totalQuestoes}</strong> questões (${Math.round((correctCount/totalQuestoes)*100)}%).`;
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', renderQuiz);
+    </script>
+</body>
+</html>
+
